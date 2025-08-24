@@ -1,0 +1,101 @@
+package cs01;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Scanner;
+import java.util.TreeSet;
+
+public class ThreeSum {
+	
+	public List<List<Integer>> threeSum(Integer[] nums) {
+        List<List<Integer>> result = new ArrayList<List<Integer>>();
+        TreeSet<String> set = new TreeSet<String>();
+        
+        Arrays.sort(nums);
+        
+        for(int i=0; i<nums.length-2; i++) {
+        	for(int j=i+1; j<nums.length-1; j++) {
+        		for(int k=j+1; k<nums.length; k++) {
+        			if(nums[i] + nums[j] + nums[k] == 0) {
+        				
+        				String str = nums[i] + ":" + nums[j] + ":" + nums[k];
+        				if (!set.contains(str)){
+	        				List<Integer> list = new ArrayList<Integer>();
+	        				list.add(nums[i]);
+	        				list.add(nums[j]);
+	        				list.add(nums[k]);   				
+        					result.add(list);
+        					set.add(str);
+        				}
+        			}
+        		}
+        	}
+        }
+        return result;
+    }
+
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Integer n = scanner.nextInt();
+        Integer nums[] = new Integer[n];
+        for(Integer i = 0 ; i < n ;i++) {
+            nums[i] = scanner.nextInt();
+        }
+        scanner.close();
+
+        List<List<Integer>> result = new ThreeSum().threeSum(nums);
+        for (Integer i = 0; i < result.size(); ++i) {
+            System.out.printf("%d %d %d\n", result.get(i).get(0), result.get(i).get(1), result.get(i).get(2));
+        }
+    }
+}
+
+/*
+ * Problem Description
+Given an array *nums*, find all unique triplets (group of 3 numbers) such that their sum is 0. There should be no duplicates i.e. no triplet should be repeated.
+
+Input format
+The first line consists of an integer, N, denoting the size of the array.
+
+The second line consists of N space separated integers which denote the elements of the array, nums.
+
+Output format
+You must return all such unique triplets which sum to 0 from the given array.
+
+Constraints
+0 <= N <= 10^3
+
+0 <= | nums[i] | <= 10^6, where nums[i] represents the value of each element in the array
+
+Sample Input 1
+6
+
+-1 0 1 2 -1 -4
+
+Sample Output 1
+-1 0 1
+
+-1 -1 2
+
+Explanation 1
+These 2 triplets sum to 0 and there are no other such unique combinations. Note that the combination [-1 , 0, 1] can be created twice but is not repeated since we are only displaying unique combinations.
+
+Sample Input 2
+7
+
+-3 0 1 2 -1 1 -2
+
+Sample Output 2
+-3 1 2
+
+-2 0 2
+
+-2 1 1
+
+-1 0 1
+
+Explanation 2
+These are the 4 triplets that sum to 0 and there are no other such unique combinations.
+ */

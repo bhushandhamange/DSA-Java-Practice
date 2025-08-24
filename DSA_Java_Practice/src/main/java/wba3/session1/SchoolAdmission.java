@@ -1,0 +1,80 @@
+package wba3.session1;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
+
+public class SchoolAdmission {
+
+	public static void main(String args[]) {
+		Scanner sc = new Scanner(System.in);
+		String s = sc.next();
+		System.out.println(schoolAdmission(s));
+	}
+
+	static String schoolAdmission(String s) {
+		String[] strArr = s.split("[1-9][0-9]*");
+		Map<Character, String> map = new HashMap<>();
+		StringBuilder newString = new StringBuilder();
+
+		int lenOfWord = 0;
+		int totalLength = 0;
+
+		for (String str : strArr) {
+
+			lenOfWord = str.length();
+			totalLength = totalLength + lenOfWord;
+
+			map.put(s.charAt(totalLength), str);
+
+			totalLength = totalLength + 1;
+		}
+
+		for (Character c : map.keySet()) {
+			newString.append(map.get(c) + " ");
+		}
+
+		return newString.toString();
+	}
+}
+
+/*
+ * Problem Description Your younger brother is ready to get admission into
+ * school and needs to take a test. The test focuses on simple English and
+ * Maths. To prepare your brother, you give this problem.
+ * 
+ * You will be given a string containing words in the wrong order and without
+ * any spaces. Instead of a space to separate two words, there will be a number
+ * in place of the space. This number also indicates the position of the word in
+ * the final sentence. You have to rearrange the words based on the numbers and
+ * form the sentence. See sample input for clear understanding.
+ * 
+ * 
+ * Input format First and only line contains a single string (s). s contains
+ * only lower case letters and numbers from 1 to 9.
+ * 
+ * 
+ * Output format Return a single string representing the answer.
+ * 
+ * 
+ * Sample Input 1 my1kiran4name2is3
+ * 
+ * 
+ * Sample Output 1 my name is kiran
+ * 
+ * 
+ * Explanation1 my - 1
+ * 
+ * kiran - 4
+ * 
+ * name - 2
+ * 
+ * is - 3
+ * 
+ * Arrange the words based on the numbers
+ * 
+ * So the output is "my name is kiran"
+ * 
+ * 
+ * Constraints 1 <= |s| <= 100
+ */
